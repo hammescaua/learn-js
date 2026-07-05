@@ -1,0 +1,76 @@
+/* Base styles and dark background context */
+body {
+  background-color: black;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* Calculator Wrapper */
+.calculator {
+  width: 250px;
+}
+
+/* 10i Display styling */
+.display {
+  color: white;
+  font-size: 40px;
+  text-align: right;
+  margin-top: 0;
+  margin-bottom: 15px;
+  padding-right: 5px;
+  font-weight: 300;
+  min-height: 48px;
+  word-wrap: break-word;
+}
+
+/* 4x4 Grid layout for standard buttons */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* Generic base styles for every circular button */
+.calc-button {
+  height: 50px;
+  width: 50px;
+  border-radius: 25px; /* Creates perfect circles */
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.1s;
+}
+
+.calc-button:active {
+  opacity: 0.7;
+}
+
+/* Gray styling for numbers and decimal/equal controls */
+.gray-button {
+  background-color: rgb(51, 51, 51);
+  color: white;
+}
+
+/* Orange styling for operators (+, -, *, /) */
+.orange-button {
+  background-color: rgb(254, 159, 10);
+  color: white;
+}
+
+/* Clear Section container & layout styling */
+.clear-section {
+  margin-top: 10px;
+}
+
+.clear-button {
+  background-color: rgb(51, 51, 51);
+  color: white;
+  font-size: 14px;
+}

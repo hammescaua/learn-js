@@ -1,0 +1,18 @@
+/* Base styling for all toggle buttons */
+.toggle-button {
+  background-color: rgb(230, 230, 230);
+  color: black;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 12px;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+/* 10d: The styling applied when the button is turned ON */
+.toggle-button.is-toggled {
+  background-color: black;
+  color: white;
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lesson 15 - Exercises 1 to 5 (DayJS)</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+      h1 {
+        color: #333;
+      }
+      .exercise {
+        background-color: #fff;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #007bff;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .exercise h2 {
+        margin-top: 0;
+        color: #007bff;
+      }
+      .result {
+        background-color: #f9f9f9;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 4px;
+        font-weight: bold;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Lesson 15 - External Libraries, MVC</h1>
+    <p>Using DayJS for Date Manipulation</p>
+
+    <div class="exercise">
+      <h2>15a. Date 5 days after today</h2>
+      <p>Format: '&lt;Month&gt; &lt;Day of Month&gt;'</p>
+      <div class="result" id="result-15a"></div>
+    </div>
+
+    <div class="exercise">
+      <h2>15b. Date 1 month after today</h2>
+      <p>Format: '&lt;Month&gt; &lt;Day of Month&gt;'</p>
+      <div class="result" id="result-15b"></div>
+    </div>
+
+    <div class="exercise">
+      <h2>15c. Date 1 month before today</h2>
+      <p>
+        Using .subtract() method. Format: '&lt;Month&gt; &lt;Day of Month&gt;'
+      </p>
+      <div class="result" id="result-15c"></div>
+    </div>
+
+    <div class="exercise">
+      <h2>15d. Day of week from a date</h2>
+      <p>Format: '&lt;Day of Week&gt;' (e.g., 'Monday', 'Tuesday')</p>
+      <div class="result" id="result-15d"></div>
+    </div>
+
+    <div class="exercise">
+      <h2>15e. isWeekend(date) function</h2>
+      <p>Returns whether a date is Saturday or Sunday</p>
+      <div class="result" id="result-15e"></div>
+    </div>
+
+    <script src="https://unpkg.com/dayjs@1.11.10/dayjs.min.js"></script>
+    <script src="scripts/lesson15-ex1.js"></script>
+  </body>
+</html>

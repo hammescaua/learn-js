@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>App</title>
+</head>
+<body>
+    <script>
+        /*12.a
+        const add = function() {
+            console.log(2 + 3);
+        };
+        add(); 
+        add(); 
+        */
+
+        /*12.b
+        function runTwice(fun) {
+            fun();
+            fun();
+        }
+        runTwice(function() {
+        console.log('12b');
+        }); 
+        runTwice(add);
+        */
+
+        /*12.c
+        function changeButton() {
+            const startButton = document.querySelector('.js-start-button');
+            setTimeout(function() {
+                startButton.innerHTML = 'Finished!';
+            }, 1000);
+        }        
+
+        // Mantemos a referência do timer fora da função para podermos cancelá-lo se necessário
+        let buttonTimer = null;
+        function changeButton() {
+            const startButton = document.querySelector('.js-start-button');
+            // Lemos o estado atual do atributo customizado
+            const currentState = startButton.getAttribute('data-state');
+            if (currentState === 'on') {
+                // DESFAZER: Se já estava ligado, desliga imediatamente
+                clearTimeout(buttonTimer);  Cancela o agendamento antigo (caso o usuário clique antes de 1s)
+                startButton.setAttribute('data-state', 'off');
+                startButton.innerHTML = 'Start';
+            } else {
+                // AVANÇAR: Se estava desligado, inicia a transição de 1 segundo
+                startButton.setAttribute('data-state', 'on');
+                startButton.innerHTML = 'Loading...';
+                buttonTimer = setTimeout(function() {
+                    startButton.innerText = 'Finished!';
+                }, 1000);
+            }
+        }
+        */
+        
+        /*12.d
+        let messageTimer = null;
+        function addItem() {
+            const cart = document.querySelector('.js-cart');
+            // 1. Exibe a mensagem imediatamente
+            cart.innerHTML += 'Added';
+            // 2. Se o usuário já tinha clicado antes e o timer antigo ainda estava rodando, nós cancelamos ele imediatamente para o tempo reiniciar do zero.
+            if (messageTimer) {
+                clearTimeout(messageTimer);
+            }
+            // 3. Agenda para remover a mensagem após 2000 milissegundos (2 segundos)
+            messageTimer = setTimeout(function() {
+                cart.innerHTML = '';
+            }, 2000);
+        }
+        */
+
+        /*12.e
+        // Iniciamos com 0 mensagens (apenas o título "App" fixo no início)
+        let messages = 0;
+        let intervalId = null;
+        // Controla a alternância. Vamos iniciar como true para a próxima piscada ser o "App"
+        let isNotificationShowing = true;
+        // Função para adicionar mensagem
+        function addMessage() {
+            messages += 1;
+            // Atualiza o título imediatamente no clique, sem esperar 1 segundo
+            document.title = `(${messages}) New messages`;
+            isNotificationShowing = true; 
+            handleNotificationInterval();
+        }
+        // Função para remover mensagem
+        function removeMessage() {
+            if (messages > 0) {
+                messages -= 1;
+            }
+            // Se ainda restarem mensagens, atualiza o título imediatamente com o novo número
+            if (messages > 0) {
+                document.title = `(${messages}) New messages`;
+                isNotificationShowing = true;
+            }
+            handleNotificationInterval();   
+        }
+        // Gerencia o início e fim do piscar
+        function handleNotificationInterval() {
+            // Se chegou a 0, mata o loop imediatamente e fixa em "App"
+            if (messages === 0) {
+                clearInterval(intervalId);
+                intervalId = null;
+                document.title = 'App';
+                return;
+            }
+            // Se o cronômetro já está rodando, não faz nada (evita bugs de clique duplo)
+            if (intervalId) {
+                return;
+            }
+            // Inicia o efeito de alternar o título a cada 1 segundo
+            intervalId = setInterval(function() {
+                if (isNotificationShowing) {
+                document.title = 'App';
+                isNotificationShowing = false;
+                } else {
+                document.title = `(${messages}) New messages`;
+                isNotificationShowing = true;
+                }
+            }, 1000);
+            }
+        */
+
+        /*12.f
+        const multiply = (param1, param2) => param1 * param2;
+        console.log(multiply(2, 3)); 
+        
+        const countPositive = (array) => {
+            let count = 0;
+            array.forEach(num => {
+                if (num > 0) {
+                    count++;
+                }
+            })
+            return count;
+        }
+        console.log(countPositive([-2, 3, 0, 5, -1])); 
+        */
+
+        /*12.g
+        const addNum = (array, num) => array.map(x => x + num);
+        console.log(addNum([1, 2, 3], 5));
+
+        const removeEgg0 = (foods) => foods.filter(food => food.toLowerCase() !== 'egg');
+        console.log(removeEgg(['bacon', 'egg', 'sausage']));
+
+        function removeEgg(foods) {
+        let eggsRemoved = 0;
+        return foods.filter((food) => {
+            if (food === 'egg' && eggsRemoved < 2) {
+            eggsRemoved++; 
+            return false;  
+            }
+            return true; 
+        });
+        }
+        console.log(removeEgg(['egg', 'apple', 'egg', 'egg', 'ham'])); 
+        */
+
+            
+
+    </script>
+
+    <h1>Lesson 12 Exercise</h1>
+    
+    <!-- button class="js-start-button" onclick="changeButton()">Start</button -->
+
+    <!-- button class="js-start-button" data-state="off" onclick="changeButton()">Start</button -->
+
+    <!--button class="js-add-button" onclick="addItem()">Add to Cart</button>
+    <p class="js-cart"></p-->
+
+    <!--div>
+        <button onclick="addMessage()">Add</button>
+        <button onclick="removeMessage()">Remove</button>
+    </div-->
+
+</body>
+</html>

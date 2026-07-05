@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lesson 15 - Exercises 15f & 15g (Modules & Export/Import)</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+      h1 {
+        color: #333;
+      }
+      .exercise {
+        background-color: #fff;
+        padding: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #28a745;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .exercise h2 {
+        margin-top: 0;
+        color: #28a745;
+      }
+      .code-block {
+        background-color: #f9f9f9;
+        padding: 15px;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+        margin: 10px 0;
+        font-family: "Courier New", monospace;
+        font-size: 12px;
+        overflow-x: auto;
+      }
+      .console-output {
+        background-color: #1e1e1e;
+        color: #d4d4d4;
+        padding: 15px;
+        border-radius: 4px;
+        margin: 10px 0;
+        font-family: "Courier New", monospace;
+        font-size: 12px;
+        white-space: pre-wrap;
+        overflow-x: auto;
+        max-height: 300px;
+        overflow-y: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Lesson 15 - Exercises 15f & 15g</h1>
+    <p>Modules, Export/Import & Renaming</p>
+
+    <div class="exercise">
+      <h2>15f. Module with Default Export</h2>
+      <p>
+        Move <code>isWeekend()</code> into a separate file
+        <code>scripts/isWeekend.js</code> and use <code>export default</code>.
+      </p>
+
+      <h3>File: scripts/isWeekend.js</h3>
+      <div class="code-block">
+        export default function isWeekend(date) { const dayOfWeek =
+        date.format('dddd'); return dayOfWeek === 'Saturday' || dayOfWeek ===
+        'Sunday'; }
+      </div>
+    </div>
+
+    <div class="exercise">
+      <h2>15g. Import with Rename (alias)</h2>
+      <p>
+        Import <code>isWeekend</code> and rename it to <code>isSatSun</code>.
+        Use this new name to run the function.
+      </p>
+
+      <h3>File: scripts/lesson15-ex2.js</h3>
+      <div class="code-block">
+        import isSatSun from './isWeekend.js'; // Now use isSatSun() instead of
+        isWeekend()
+      </div>
+
+      <h3>Console Output (check browser console):</h3>
+      <div class="console-output" id="console-output">
+        Loading... Check browser console for output
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/dayjs@1.11.10/dayjs.min.js"></script>
+    <script type="module">
+      import isSatSun from "./scripts/isWeekend.js";
+
+      // Capture console.log for display
+      const consoleLogs = [];
+      const originalLog = console.log;
+      console.log = function (...args) {
+        consoleLogs.push(args.join(" "));
+        originalLog.apply(console, args);
+      };
+
+      // Test the renamed import
+      const today = dayjs();
+
+      console.log("15g - Testing isSatSun() with renamed import:");
+      console.log("");
+
+      // Test with 7 days
+      for (let i = 0; i < 7; i++) {
+        const date = today.add(i, "days");
+        const dateStr = date.format("dddd, MMMM D");
+        const isWeekendDay = isSatSun(date);
+        console.log(`  ${dateStr}: ${isWeekendDay ? "Weekend ✓" : "Weekday"}`);
+      }
+
+      // Display in the page
+      document.getElementById("console-output").textContent =
+        consoleLogs.join("\n");
+    </script>
+  </body>
+</html>

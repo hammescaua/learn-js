@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Calculator</title>
+  <link rel="stylesheet" href="lesson10-ex4.css">
+</head>
+<body>
+
+  <div class="calculator">
+    <p class="js-display display">0</p>
+
+    <div class="buttons-grid">
+      <button class="calc-button gray-button" onclick="updateCalculation('1');">1</button>
+      <button class="calc-button gray-button" onclick="updateCalculation('2');">2</button>
+      <button class="calc-button gray-button" onclick="updateCalculation('3');">3</button>
+      <button class="calc-button orange-button" onclick="updateCalculation(' + ');">+</button>
+
+      <button class="calc-button gray-button" onclick="updateCalculation('4');">4</button>
+      <button class="calc-button gray-button" onclick="updateCalculation('5');">5</button>
+      <button class="calc-button gray-button" onclick="updateCalculation('6');">6</button>
+      <button class="calc-button orange-button" onclick="updateCalculation(' - ');">-</button>
+
+      <button class="calc-button gray-button" onclick="updateCalculation('7');">7</button>
+      <button class="calc-button gray-button" onclick="updateCalculation('8');">8</button>
+      <button class="calc-button gray-button" onclick="updateCalculation('9');">9</button>
+      <button class="calc-button orange-button" onclick="updateCalculation(' * ');">*</button>
+
+      <button class="calc-button gray-button" onclick="updateCalculation('0');">0</button>
+      <button class="calc-button gray-button" onclick="updateCalculation('.');">.</button>
+      <button class="calc-button gray-button" onclick="performEvaluation();">=</button>
+      <button class="calc-button orange-button" onclick="updateCalculation(' / ');">/</button>
+    </div>
+
+    <div class="clear-section">
+      <button class="calc-button clear-button" onclick="clearCalculation();">Clear</button>
+    </div>
+  </div>
+
+  <script src="lesson10-ex4.js"></script>
+</body>
+</html>
